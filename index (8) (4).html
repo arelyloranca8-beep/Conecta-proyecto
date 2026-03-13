@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Conecta — Proyecto Social | Arely Yamilett Loranca Bárcenas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --vd:#1a0533; --vm:#5b21b6; --vb:#7c3aed;
+      --vl:#a78bfa; --vp:#ede9fe; --mg:#c026d3;
+      --gd:#f59e0b; --wh:#faf5ff; --mt:#c4b5fd;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--vd);color:var(--wh);overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");background-size:200px;pointer-events:none;opacity:0.5;}
+
+    nav{position:fixed;top:0;width:100%;z-index:100;padding:1.1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(26,5,51,0.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(124,58,237,0.2);}
+    .nav-logo{font-family:'Space Mono',monospace;font-size:0.95rem;color:var(--vl);letter-spacing:0.08em;}
+    .nav-links{display:flex;gap:1.6rem;list-style:none;}
+    .nav-links a{font-size:0.78rem;color:var(--mt);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.3s;}
+    .nav-links a:hover{color:var(--wh);}
+
+    section{position:relative;z-index:1;}
+
+    /* HERO */
+    #inicio{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;overflow:hidden;}
+    .orb{position:absolute;border-radius:50%;filter:blur(90px);animation:drift 12s ease-in-out infinite alternate;}
+    .orb-1{width:520px;height:520px;background:var(--vb);opacity:0.35;top:-120px;left:-120px;}
+    .orb-2{width:380px;height:380px;background:var(--mg);opacity:0.3;bottom:0;right:-80px;animation-delay:-4s;}
+    .orb-3{width:260px;height:260px;background:var(--gd);opacity:0.15;top:40%;left:50%;animation-delay:-8s;}
+    @keyframes drift{from{transform:translate(0,0) scale(1);}to{transform:translate(40px,30px) scale(1.08);}}
+
+    .hero-tag{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--mg);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1.4rem;opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
+    .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,9vw,7.5rem);font-weight:900;line-height:1.0;background:linear-gradient(135deg,#fff 0%,var(--vl) 55%,var(--mg) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;animation:fadeUp 0.9s 0.4s forwards;}
+    .hero-sub{font-size:clamp(1rem,2.2vw,1.22rem);color:var(--mt);max-width:680px;line-height:1.8;margin-top:1.8rem;font-weight:300;opacity:0;animation:fadeUp 0.9s 0.65s forwards;}
+    .hero-quote{margin-top:2.8rem;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,2vw,1.25rem);color:var(--vl);border-left:3px solid var(--mg);padding-left:1.4rem;text-align:left;max-width:560px;opacity:0;animation:fadeUp 0.9s 0.85s forwards;}
+    .hero-cta{margin-top:3rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 0.9s 1.05s forwards;}
+    .btn{padding:0.85rem 2rem;border-radius:50px;font-size:0.9rem;font-weight:500;text-decoration:none;letter-spacing:0.04em;transition:transform 0.25s,box-shadow 0.25s;cursor:pointer;border:none;display:inline-block;}
+    .btn-primary{background:linear-gradient(135deg,var(--vb),var(--mg));color:#fff;box-shadow:0 0 30px rgba(124,58,237,0.5);}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 45px rgba(192,38,211,0.6);}
+    .btn-outline{background:transparent;color:var(--vl);border:1px solid var(--vb);}
+    .btn-outline:hover{background:rgba(124,58,237,0.1);transform:translateY(-3px);}
+    .hero-stat-row{display:flex;gap:3rem;margin-top:4rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 0.9s 1.2s forwards;}
+    .stat-item{text-align:center;}
+    .stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,var(--vl),var(--mg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .stat-label{font-size:0.76rem;color:var(--mt);margin-top:0.3rem;max-width:130px;line-height:1.4;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+    .divider{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--vm),transparent);}
+
+    /* SHARED */
+    .sw{max-width:1200px;margin:0 auto;padding:7rem 2rem;}
+    .sw-narrow{max-width:900px;margin:0 auto;padding:7rem 2rem;}
+    .slabel{font-family:'Space Mono',monospace;font-size:0.74rem;color:var(--mg);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem;}
+    .stitle{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);font-weight:700;line-height:1.2;margin-bottom:1.5rem;}
+    .stitle span{color:var(--vl);}
+
+    /* VOZ PERSONAL */
+    .personal-block{background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(192,38,211,0.06));border:1px solid rgba(192,38,211,0.25);border-radius:20px;padding:2.5rem;margin-top:3rem;position:relative;}
+    .personal-block::before{content:'"';font-family:'Playfair Display',serif;font-size:8rem;color:rgba(167,139,250,0.12);position:absolute;top:-1.5rem;left:1.5rem;line-height:1;}
+    .personal-block p{font-size:1.05rem;color:var(--vp);line-height:1.9;font-style:italic;position:relative;z-index:1;}
+    .personal-block p + p{margin-top:1rem;}
+    .personal-block .firma{display:block;margin-top:1.5rem;font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--mg);letter-spacing:0.12em;font-style:normal;}
+
+    .slead{max-width:760px;font-size:1rem;color:var(--mt);line-height:1.85;}
+    .slead strong{color:var(--vl);font-weight:500;}
+    .slead+.slead{margin-top:1rem;}
+
+    .card{background:rgba(255,255,255,0.03);border:1px solid rgba(124,58,237,0.2);border-radius:16px;padding:2rem;transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;position:relative;overflow:hidden;}
+    .card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,0.06),transparent);opacity:0;transition:opacity 0.3s;}
+    .card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(124,58,237,0.2);border-color:rgba(124,58,237,0.5);}
+    .card:hover::before{opacity:1;}
+    .card-icon{font-size:1.9rem;margin-bottom:1rem;}
+    .card h3{font-family:'Playfair Display',serif;font-size:1.12rem;margin-bottom:0.75rem;color:var(--vp);}
+    .card p{font-size:0.9rem;color:var(--mt);line-height:1.7;}
+
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;margin-top:3rem;}
+    .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+
+    .highlight-box{margin-top:2.5rem;background:linear-gradient(135deg,rgba(124,58,237,0.12),rgba(192,38,211,0.08));border:1px solid rgba(192,38,211,0.3);border-radius:16px;padding:2.2rem;}
+    .highlight-box p{font-size:0.94rem;color:var(--mt);line-height:1.8;}
+    .highlight-box cite{display:block;margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.73rem;color:var(--mg);font-style:normal;}
+
+    .si-box,.no-box{border-radius:16px;padding:2rem;}
+    .si-box{background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);}
+    .no-box{background:rgba(220,38,38,0.06);border:1px solid rgba(220,38,38,0.2);}
+    .si-box h4,.no-box h4{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:1rem;}
+    .si-box h4{color:var(--vl);}.no-box h4{color:#f87171;}
+    .si-box ul,.no-box ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem;}
+    .si-box ul li,.no-box ul li{font-size:0.87rem;color:var(--mt);padding-left:1.2rem;position:relative;line-height:1.55;}
+    .si-box ul li::before{content:'✓';position:absolute;left:0;color:#86efac;}
+    .no-box ul li::before{content:'✗';position:absolute;left:0;color:#f87171;}
+
+    /* OBJETIVOS */
+    .obj-card{border-radius:20px;padding:2.2rem;}
+    .obj-s{background:linear-gradient(145deg,rgba(124,58,237,0.25),rgba(124,58,237,0.08));border:1px solid rgba(124,58,237,0.4);}
+    .obj-e{background:linear-gradient(145deg,rgba(192,38,211,0.2),rgba(192,38,211,0.06));border:1px solid rgba(192,38,211,0.35);}
+    .obj-t{background:linear-gradient(145deg,rgba(245,158,11,0.15),rgba(245,158,11,0.05));border:1px solid rgba(245,158,11,0.3);}
+    .otag{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.28rem 0.75rem;border-radius:50px;display:inline-block;margin-bottom:1.2rem;}
+    .ts{background:rgba(124,58,237,0.3);color:var(--vl);}
+    .te{background:rgba(192,38,211,0.3);color:#e879f9;}
+    .tt{background:rgba(245,158,11,0.25);color:var(--gd);}
+    .obj-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:1rem;line-height:1.3;}
+    .obj-card ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+    .obj-card ul li{font-size:0.86rem;color:var(--mt);line-height:1.6;padding-left:1.2rem;position:relative;}
+    .obj-card ul li::before{content:'→';position:absolute;left:0;color:var(--vl);}
+
+    .metas-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:0.9rem;}
+    .meta-item{display:flex;align-items:flex-start;gap:1.2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(124,58,237,0.18);border-radius:12px;padding:1.2rem 1.5rem;}
+    .meta-num{font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--mg);min-width:26px;margin-top:2px;}
+    .meta-text{font-size:0.9rem;color:var(--mt);line-height:1.65;}
+
+    /* ACTIVIDADES */
+    .act-card{border-radius:16px;padding:1.7rem;border:1px solid rgba(124,58,237,0.22);background:rgba(255,255,255,0.03);}
+    .act-card h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:1rem;color:var(--vp);}
+    .act-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.4rem;}
+    .chip{font-size:0.73rem;padding:0.22rem 0.65rem;border-radius:50px;}
+    .cm{background:rgba(124,58,237,0.2);color:var(--vl);}
+    .ct{background:rgba(192,38,211,0.2);color:#e879f9;}
+    .cf{background:rgba(245,158,11,0.2);color:var(--gd);}
+    .ch{background:rgba(16,185,129,0.2);color:#6ee7b7;}
+    .clabel{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--mt);margin-bottom:0.25rem;letter-spacing:0.07em;text-transform:uppercase;display:block;margin-top:0.55rem;}
+
+    .cronograma{margin-top:4rem;}
+    .sem-block{margin-bottom:2.2rem;}
+    .sem-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;}
+    .sem-badge{font-family:'Space Mono',monospace;font-size:0.7rem;padding:0.28rem 0.85rem;border-radius:50px;background:rgba(124,58,237,0.3);color:var(--vl);letter-spacing:0.08em;white-space:nowrap;}
+    .sem-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--vp);}
+    .sem-items{display:flex;flex-direction:column;gap:0.45rem;padding-left:0.5rem;border-left:2px solid rgba(124,58,237,0.3);margin-left:0.5rem;}
+    .sem-items li{font-size:0.87rem;color:var(--mt);list-style:none;padding-left:1rem;position:relative;line-height:1.6;}
+    .sem-items li::before{content:'◆';position:absolute;left:0;font-size:0.42rem;color:var(--mg);top:0.45rem;}
+
+    /* EQUIPO */
+    #equipo{background:linear-gradient(180deg,transparent,rgba(45,10,82,0.4),transparent);}
+    .perfiles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+    .perfil-card{border-radius:20px;padding:2rem;}
+    .pc-coord{background:linear-gradient(145deg,rgba(16,185,129,0.18),rgba(16,185,129,0.05));border:1px solid rgba(16,185,129,0.35);}
+    .pc-vol{background:linear-gradient(145deg,rgba(245,158,11,0.15),rgba(245,158,11,0.05));border:1px solid rgba(245,158,11,0.3);}
+    .pc-adol{background:linear-gradient(145deg,rgba(192,38,211,0.18),rgba(192,38,211,0.05));border:1px solid rgba(192,38,211,0.3);}
+    .perfil-badge{font-family:'Space Mono',monospace;font-size:0.68rem;padding:0.28rem 0.75rem;border-radius:50px;display:inline-block;margin-bottom:1.2rem;text-transform:uppercase;letter-spacing:0.12em;}
+    .pb-coord{background:rgba(16,185,129,0.25);color:#6ee7b7;}
+    .pb-vol{background:rgba(245,158,11,0.25);color:var(--gd);}
+    .pb-adol{background:rgba(192,38,211,0.25);color:#e879f9;}
+    .perfil-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1rem;}
+    .perfil-card ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+    .perfil-card ul li{font-size:0.86rem;color:var(--mt);padding-left:1.2rem;position:relative;line-height:1.6;}
+    .perfil-card ul li::before{content:'→';position:absolute;left:0;color:var(--vl);}
+
+    .div-trabajo{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem;}
+    .dt-card{background:rgba(255,255,255,0.03);border:1px solid rgba(124,58,237,0.18);border-radius:14px;padding:1.6rem;}
+    .dt-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--vl),var(--mg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.6rem;}
+    .dt-card h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.6rem;color:var(--vp);}
+    .dt-card p{font-size:0.86rem;color:var(--mt);line-height:1.65;}
+
+    /* TECNOLOGÍA CANVA */
+    #tecnologia{}
+    .canva-hero{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:3rem;align-items:center;}
+    .canva-texto h3{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:1.2rem;line-height:1.3;}
+    .canva-texto h3 span{color:var(--vl);}
+    .canva-texto p{font-size:0.95rem;color:var(--mt);line-height:1.85;margin-bottom:1rem;}
+    .canva-usos{display:flex;flex-direction:column;gap:1rem;margin-top:3rem;}
+    .uso-item{display:flex;gap:1.2rem;align-items:flex-start;background:rgba(255,255,255,0.03);border:1px solid rgba(124,58,237,0.18);border-radius:14px;padding:1.4rem;}
+    .uso-icon{font-size:1.8rem;flex-shrink:0;}
+    .uso-item h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.45rem;color:var(--vp);}
+    .uso-item p{font-size:0.87rem;color:var(--mt);line-height:1.65;}
+
+    .ventdes-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;}
+    .vent-box{background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);border-radius:14px;padding:1.8rem;}
+    .des-box{background:rgba(220,38,38,0.06);border:1px solid rgba(220,38,38,0.2);border-radius:14px;padding:1.8rem;}
+    .vent-box h4{color:var(--vl);font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:1rem;}
+    .des-box h4{color:#f87171;font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:1rem;}
+    .vd-list{list-style:none;display:flex;flex-direction:column;gap:0.7rem;}
+    .vd-list li{font-size:0.88rem;color:var(--mt);padding-left:1.3rem;position:relative;line-height:1.65;}
+    .vent-box .vd-list li::before{content:'✦';position:absolute;left:0;color:var(--vl);font-size:0.65rem;top:0.3rem;}
+    .des-box .vd-list li::before{content:'◈';position:absolute;left:0;color:#f87171;font-size:0.65rem;top:0.3rem;}
+
+    /* JUSTIFICACIÓN */
+    .just-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;margin-top:3rem;}
+    .just-card{border-radius:16px;padding:2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(124,58,237,0.2);transition:transform 0.3s,border-color 0.3s;}
+    .just-card:hover{transform:translateY(-5px);border-color:rgba(124,58,237,0.5);}
+    .just-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;background:linear-gradient(135deg,var(--vl),var(--mg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:0.8rem;}
+    .just-card h4{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:0.7rem;color:var(--vp);}
+    .just-card p{font-size:0.88rem;color:var(--mt);line-height:1.75;}
+    .urgencia-box{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+    .urg-item{text-align:center;padding:1.8rem 1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(192,38,211,0.2);border-radius:14px;}
+    .urg-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--mg),var(--gd));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .urg-label{font-size:0.82rem;color:var(--mt);margin-top:0.5rem;line-height:1.45;}
+
+    /* INDICADORES */
+    .ind-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem;}
+    .ind-card{border-radius:16px;padding:2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(124,58,237,0.2);position:relative;overflow:hidden;}
+    .ind-card::after{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px;}
+    .ind-s::after{background:var(--vb);}
+    .ind-e::after{background:var(--mg);}
+    .ind-t::after{background:var(--gd);}
+    .ind-c::after{background:#10b981;}
+    .ind-badge{font-family:'Space Mono',monospace;font-size:0.68rem;padding:0.25rem 0.7rem;border-radius:50px;display:inline-block;margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.1em;}
+    .ib-s{background:rgba(124,58,237,0.25);color:var(--vl);}
+    .ib-e{background:rgba(192,38,211,0.25);color:#e879f9;}
+    .ib-t{background:rgba(245,158,11,0.2);color:var(--gd);}
+    .ib-c{background:rgba(16,185,129,0.2);color:#6ee7b7;}
+    .ind-card h4{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:0.9rem;color:var(--vp);}
+    .ind-card ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+    .ind-card ul li{font-size:0.86rem;color:var(--mt);padding-left:1.2rem;position:relative;line-height:1.6;}
+    .ind-card ul li::before{content:'◆';position:absolute;left:0;font-size:0.4rem;color:var(--mg);top:0.5rem;}
+    .eval-proceso{margin-top:2.5rem;background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(192,38,211,0.06));border:1px solid rgba(192,38,211,0.25);border-radius:16px;padding:2rem;}
+    .eval-proceso h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1.2rem;color:var(--vp);}
+    .eval-steps{display:flex;gap:0;flex-wrap:wrap;}
+    .eval-step{flex:1;min-width:150px;text-align:center;padding:1rem 0.5rem;position:relative;}
+    .eval-step:not(:last-child)::after{content:'→';position:absolute;right:-0.5rem;top:50%;transform:translateY(-50%);color:var(--mg);font-size:1.1rem;}
+    .eval-step-icon{font-size:1.6rem;margin-bottom:0.5rem;}
+    .eval-step p{font-size:0.78rem;color:var(--mt);line-height:1.5;}
+
+    /* MITOS */
+    .mito-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:3rem;}
+    .mito-item{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;border:1px solid rgba(124,58,237,0.2);}
+    .mito-falso{background:rgba(220,38,38,0.07);padding:1.6rem;border-right:1px solid rgba(124,58,237,0.15);}
+    .mito-real{background:rgba(124,58,237,0.07);padding:1.6rem;}
+    .mito-tag{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.7rem;display:block;}
+    .mt-falso{color:#f87171;}.mt-real{color:#86efac;}
+    .mito-falso p{font-size:0.9rem;color:var(--mt);line-height:1.7;font-style:italic;}
+    .mito-falso p::before{content:'"';color:#f87171;}
+    .mito-falso p::after{content:'"';color:#f87171;}
+    .mito-real p{font-size:0.9rem;color:var(--mt);line-height:1.7;}
+    .mito-real strong{color:var(--vl);}
+
+    /* FASE 6 CONTROL */
+    .escenarios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+    .esc-card{border-radius:20px;padding:2rem;position:relative;overflow:hidden;}
+    .esc-opt{background:linear-gradient(145deg,rgba(16,185,129,0.2),rgba(16,185,129,0.05));border:1px solid rgba(16,185,129,0.4);}
+    .esc-pes{background:linear-gradient(145deg,rgba(220,38,38,0.15),rgba(220,38,38,0.04));border:1px solid rgba(220,38,38,0.35);}
+    .esc-rea{background:linear-gradient(145deg,rgba(245,158,11,0.15),rgba(245,158,11,0.05));border:1px solid rgba(245,158,11,0.35);}
+    .esc-badge{font-family:'Space Mono',monospace;font-size:0.68rem;padding:0.28rem 0.75rem;border-radius:50px;display:inline-block;margin-bottom:1.2rem;text-transform:uppercase;letter-spacing:0.12em;}
+    .eb-opt{background:rgba(16,185,129,0.25);color:#6ee7b7;}
+    .eb-pes{background:rgba(220,38,38,0.25);color:#fca5a5;}
+    .eb-rea{background:rgba(245,158,11,0.25);color:var(--gd);}
+    .esc-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1rem;line-height:1.3;}
+    .esc-card ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+    .esc-card ul li{font-size:0.86rem;color:var(--mt);padding-left:1.2rem;position:relative;line-height:1.6;}
+    .esc-opt ul li::before{content:'✓';position:absolute;left:0;color:#6ee7b7;}
+    .esc-pes ul li::before{content:'✗';position:absolute;left:0;color:#fca5a5;}
+    .esc-rea ul li::before{content:'→';position:absolute;left:0;color:var(--gd);}
+    .estandares-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem;}
+    .est-card{background:rgba(255,255,255,0.03);border:1px solid rgba(124,58,237,0.2);border-radius:16px;padding:1.8rem;display:flex;gap:1.2rem;align-items:flex-start;transition:transform 0.3s,border-color 0.3s;}
+    .est-card:hover{transform:translateY(-4px);border-color:rgba(124,58,237,0.5);}
+    .est-icon{font-size:2rem;flex-shrink:0;}
+    .est-card h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.5rem;color:var(--vp);}
+    .est-card p{font-size:0.86rem;color:var(--mt);line-height:1.65;}
+    .estrategias-list{display:flex;flex-direction:column;gap:1.2rem;margin-top:3rem;}
+    .est-row{display:grid;grid-template-columns:auto 1fr 1fr;gap:1.2rem;align-items:start;background:rgba(255,255,255,0.03);border:1px solid rgba(124,58,237,0.18);border-radius:14px;padding:1.5rem;}
+    .est-row-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--vl),var(--mg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;min-width:40px;}
+    .est-problema h5{font-family:'Playfair Display',serif;font-size:0.9rem;color:#fca5a5;margin-bottom:0.4rem;}
+    .est-solucion h5{font-family:'Playfair Display',serif;font-size:0.9rem;color:#6ee7b7;margin-bottom:0.4rem;}
+    .est-problema p,.est-solucion p{font-size:0.84rem;color:var(--mt);line-height:1.65;}
+
+    /* REFERENCIAS */
+    .ref-list{display:flex;flex-direction:column;gap:1.4rem;margin-top:3rem;}
+    .ref-item{background:rgba(255,255,255,0.03);border-left:3px solid var(--vb);border-radius:0 12px 12px 0;padding:1.3rem 1.7rem;transition:background 0.3s;}
+    .ref-item:hover{background:rgba(124,58,237,0.08);}
+    .ref-item p{font-size:0.87rem;color:var(--mt);line-height:1.75;}
+    .ref-item a{color:var(--vl);word-break:break-all;}
+    .ref-item a:hover{color:var(--mg);}
+
+    footer{position:relative;z-index:1;border-top:1px solid rgba(124,58,237,0.2);padding:3rem 2rem;text-align:center;background:rgba(26,5,51,0.6);}
+    .footer-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,var(--vl),var(--mg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .footer-sub{font-size:0.8rem;color:var(--mt);margin-top:0.5rem;letter-spacing:0.06em;}
+    .footer-credits{margin-top:1.5rem;font-size:0.76rem;color:rgba(196,181,253,0.38);}
+
+    .reveal{opacity:0;transform:translateY(35px);transition:opacity 0.8s ease,transform 0.8s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    @media(max-width:860px){
+      .g2,.g3,.perfiles-grid,.div-trabajo,.canva-hero,.ventdes-grid{grid-template-columns:1fr;}
+      .nav-links{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">CONECTA</span>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#descripcion">El Proyecto</a></li>
+    <li><a href="#objetivos">Objetivos</a></li>
+    <li><a href="#actividades">Actividades</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#tecnologia">Tecnología</a></li>
+    <li><a href="#justificacion">Justificación</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#mitos">Mitos</a></li>
+    <li><a href="#control">Control</a></li>
+    <li><a href="#referencias">Referencias</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <p class="hero-tag">Prepa en Línea SEP · Ecatepec, Estado de México</p>
+  <h1 class="hero-title">Conecta</h1>
+  <p class="hero-sub">Un proyecto que nació de una necesidad real: reducir la soledad y el aislamiento social en adolescentes, creando espacios donde de verdad se pueda convivir, pertenecer y sentirse parte de algo.</p>
+  <blockquote class="hero-quote">"A veces estudiar en línea te hace sentir que estás sola en el mundo, aunque haya miles de personas al otro lado de la pantalla."</blockquote>
+  <div class="hero-cta">
+    <a href="#descripcion" class="btn btn-primary">Conocer el proyecto</a>
+    <a href="#equipo" class="btn btn-outline">Ver equipo</a>
+  </div>
+  <div class="hero-stat-row">
+    <div class="stat-item"><div class="stat-num">20–30%</div><div class="stat-label">de adolescentes se sienten solos frecuentemente</div></div>
+    <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">semanas de intervención comunitaria</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">perfiles clave en la división del trabajo</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DESCRIPCIÓN + VOZ PERSONAL -->
+<section id="descripcion">
+  <div class="sw">
+    <div class="reveal">
+      <p class="slabel">01 — Descripción General</p>
+      <h2 class="stitle">¿Por qué <span>Conecta?</span></h2>
+    </div>
+
+    <!-- VOZ PERSONAL -->
+    <div class="personal-block reveal" style="transition-delay:0.05s">
+      <p>Este proyecto no lo elegí al azar. Lo elegí porque es algo que conozco de cerca, algo que he vivido yo misma. Estudiar en línea tiene muchas ventajas, pero también tiene un lado difícil que no siempre se habla: la soledad. Hay días en que pasas horas frente a una pantalla sin interactuar con nadie de verdad, sin esa conexión que solo se siente cuando estás presente con otras personas.</p>
+      <p>Y si a mí, que tengo acceso a recursos y motivación para seguir adelante, me pesa a veces esa distancia… me imaginé cuánto más puede pesar en adolescentes que no tienen ese apoyo, que no saben por qué se sienten así, que simplemente se van alejando de todo y de todos sin entender bien qué les pasa.</p>
+      <p>Conecta nació de esa inquietud. Mi intención es que este proyecto trascienda el ámbito escolar y tenga un impacto real en mi comunidad: que cada adolescente que participe en una actividad se vaya sintiéndose un poco menos solo que cuando llegó, con más herramientas para conectar con los demás y con mayor sentido de pertenencia. Eso es lo que me propongo lograr.</p>
+      <span class="firma">— Arely Yamilett Loranca Bárcenas · Prepa en Línea SEP · Grupo M23C1G57-003</span>
+    </div>
+
+    <div class="g2" style="margin-top:3.5rem;">
+      <div class="card reveal" style="transition-delay:0.05s"><div class="card-icon">🤝</div><h3>Impacto Social</h3><p>Promueve relaciones interpersonales sanas y convivencia entre adolescentes. Genera espacios de diálogo y colaboración que fortalecen el tejido comunitario y el sentido de pertenencia.</p></div>
+      <div class="card reveal" style="transition-delay:0.1s"><div class="card-icon">📚</div><h3>Impacto Educativo</h3><p>Desarrolla habilidades sociales, emocionales y comunicativas. La participación en dinámicas grupales fortalece la motivación escolar y la capacidad de trabajo en equipo.</p></div>
+      <div class="card reveal" style="transition-delay:0.15s"><div class="card-icon">💙</div><h3>Impacto en Salud</h3><p>Atiende de forma preventiva el aislamiento, la ansiedad y la depresión juvenil. La OMS advierte que los problemas emocionales no atendidos en la adolescencia tienden a persistir en la adultez.</p></div>
+      <div class="card reveal" style="transition-delay:0.2s"><div class="card-icon">🌱</div><h3>¿Por qué en Ecatepec?</h3><p>Porque es mi comunidad. Conozco sus calles, sus dinámicas, sus jóvenes. Un proyecto tiene más fuerza cuando quien lo impulsa conoce el lugar desde adentro, no solo desde los datos.</p></div>
+    </div>
+
+    <div class="highlight-box reveal" style="transition-delay:0.25s">
+      <p>Estudios recientes señalan que entre el <strong>20% y 30%</strong> de los adolescentes reportan sentirse solos de manera frecuente, especialmente después de la pandemia. De no atenderse el problema, pueden incrementarse los problemas de salud mental, el bajo rendimiento escolar y las dificultades para construir relaciones sociales a futuro.</p>
+      <cite>Fuente: Loades et al. (2020); Twenge et al. (2019); OMS (2021); UNICEF (2021)</cite>
+    </div>
+
+    <div class="g2 reveal" style="transition-delay:0.3s;margin-top:1.5rem;">
+      <div class="si-box"><h4>✦ Con el proyecto</h4><ul><li>Mejora de la salud emocional juvenil</li><li>Fortalecimiento de vínculos comunitarios</li><li>Prevención de aislamiento y ansiedad</li><li>Desarrollo de habilidades sociales</li><li>Mayor cohesión e integración social</li></ul></div>
+      <div class="no-box"><h4>✦ Sin el proyecto</h4><ul><li>Incremento de ansiedad y depresión</li><li>Aislamiento social normalizado</li><li>Bajo rendimiento y deserción escolar</li><li>Dificultades en relaciones futuras</li><li>Deterioro del tejido social juvenil</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OBJETIVOS -->
+<section id="objetivos">
+  <div class="sw">
+    <div class="reveal">
+      <p class="slabel">02 — Metas y Objetivos</p>
+      <h2 class="stitle">¿Qué pretende <span>lograr Conecta?</span></h2>
+      <p class="slead"><strong>Objetivo general:</strong> Reducir la soledad y mejorar la convivencia social entre adolescentes de la comunidad mediante actividades presenciales, dinámicas grupales y campañas de sensibilización que fomenten la interacción, el sentido de pertenencia y el apoyo recíproco.</p>
+    </div>
+    <div class="g3 reveal" style="transition-delay:0.1s">
+      <div class="obj-card obj-s"><span class="otag ts">Social</span><h3>Fomentar la interacción social mediante actividades comunitarias participativas</h3><ul><li>Identificar intereses de los adolescentes</li><li>Diseñar actividades recreativas y colaborativas</li><li>Organizar encuentros presenciales periódicos</li><li>Evaluar participación y satisfacción</li></ul></div>
+      <div class="obj-card obj-e"><span class="otag te">Educativo</span><h3>Fortalecer habilidades sociales y emocionales en el entorno comunitario</h3><ul><li>Talleres de comunicación y trabajo en equipo</li><li>Promover el liderazgo juvenil</li><li>Vincular actividades con el entorno escolar</li><li>Reducir la desmotivación académica</li></ul></div>
+      <div class="obj-card obj-t"><span class="otag tt">Tecnológico</span><h3>Integrar tecnología como apoyo a la convivencia y difusión del proyecto</h3><ul><li>Usar herramientas digitales para diseño y comunicación</li><li>Difusión por redes sociales y canales digitales</li><li>Registro y seguimiento de participantes</li><li>Evaluación del impacto con cuestionarios digitales</li></ul></div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s;margin-top:3rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.2rem;">Metas específicas</h3>
+      <div class="metas-list">
+        <div class="meta-item"><span class="meta-num">01</span><p class="meta-text">Implementar actividades presenciales que fomenten la convivencia y la interacción social entre adolescentes.</p></div>
+        <div class="meta-item"><span class="meta-num">02</span><p class="meta-text">Lograr la participación activa de adolescentes en talleres, dinámicas grupales y espacios de diálogo.</p></div>
+        <div class="meta-item"><span class="meta-num">03</span><p class="meta-text">Concientizar a la comunidad sobre la importancia de atender la soledad y el bienestar emocional juvenil.</p></div>
+        <div class="meta-item"><span class="meta-num">04</span><p class="meta-text">Mejorar la asistencia, convivencia y participación de los adolescentes en actividades comunitarias.</p></div>
+        <div class="meta-item"><span class="meta-num">05</span><p class="meta-text">Evaluar el impacto del proyecto para realizar ajustes y mejoras continuas en las estrategias aplicadas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACTIVIDADES -->
+<section id="actividades">
+  <div class="sw">
+    <div class="reveal">
+      <p class="slabel">03 — Plan de Acción</p>
+      <h2 class="stitle">Actividades y <span>cronograma</span></h2>
+      <p class="slead">El proyecto se desarrolla en <strong>4 semanas</strong>, cada una con un eje temático concreto. Presupuesto total estimado: <strong style="color:var(--gd)">$510 MXN</strong>.</p>
+    </div>
+    <div class="g2 reveal" style="transition-delay:0.1s;margin-top:3rem;">
+      <div class="act-card"><h4>📋 Planeación del proyecto</h4><span class="clabel">Materiales</span><div class="act-row"><span class="chip cm">Hojas</span><span class="chip cm">Plumas</span></div><span class="clabel">Tecnológicos</span><div class="act-row"><span class="chip ct">Computadora</span></div><span class="clabel">Presupuesto / Responsable</span><div class="act-row"><span class="chip cf">$30</span><span class="chip ch">Yo</span></div></div>
+      <div class="act-card"><h4>🎨 Diseño de actividades</h4><span class="clabel">Materiales</span><div class="act-row"><span class="chip cm">Material didáctico</span><span class="chip cm">Cartulinas</span><span class="chip cm">Post-it</span></div><span class="clabel">Tecnológicos</span><div class="act-row"><span class="chip ct">Internet</span><span class="chip ct">Canva</span></div><span class="clabel">Presupuesto / Responsable</span><div class="act-row"><span class="chip cf">$200</span><span class="chip ch">Yo</span></div></div>
+      <div class="act-card"><h4>🤸 Actividades presenciales</h4><span class="clabel">Materiales</span><div class="act-row"><span class="chip cm">Juegos</span><span class="chip cm">Cartulinas</span><span class="chip cm">Pelotas</span></div><span class="clabel">Tecnológicos</span><div class="act-row"><span class="chip ct">Música / Celular</span></div><span class="clabel">Presupuesto / Responsable</span><div class="act-row"><span class="chip cf">$130</span><span class="chip ch">Yo</span><span class="chip ch">Adolescentes</span></div></div>
+      <div class="act-card"><h4>📣 Campaña de sensibilización</h4><span class="clabel">Materiales</span><div class="act-row"><span class="chip cm">Carteles</span><span class="chip cm">Hojas</span><span class="chip cm">Marcadores</span></div><span class="clabel">Tecnológicos</span><div class="act-row"><span class="chip ct">Redes sociales</span><span class="chip ct">Canva</span></div><span class="clabel">Presupuesto / Responsable</span><div class="act-row"><span class="chip cf">$100</span><span class="chip ch">Equipo</span></div></div>
+      <div class="act-card"><h4>📊 Evaluación del proyecto</h4><span class="clabel">Materiales</span><div class="act-row"><span class="chip cm">Cuestionarios</span></div><span class="clabel">Tecnológicos</span><div class="act-row"><span class="chip ct">Excel</span><span class="chip ct">Google Forms</span></div><span class="clabel">Presupuesto / Responsable</span><div class="act-row"><span class="chip cf">$50</span><span class="chip ch">Yo y equipo</span></div></div>
+      <div class="act-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-color:rgba(192,38,211,0.4);"><div style="font-size:2.3rem;margin-bottom:0.8rem;">⏱️</div><h4 style="font-size:1.1rem;margin-bottom:0.4rem;">Duración total</h4><p style="font-size:2.3rem;font-family:'Playfair Display',serif;background:linear-gradient(135deg,var(--vl),var(--mg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900;">1 mes</p><p style="font-size:0.85rem;color:var(--mt);margin-top:0.4rem;">Total: <span style="color:var(--gd);">$510 MXN</span></p></div>
+    </div>
+    <div class="cronograma reveal" style="transition-delay:0.2s">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:2rem;">Cronograma semanal</h3>
+      <div class="sem-block"><div class="sem-header"><span class="sem-badge">Semana 1</span><span class="sem-title">Planeación y Sensibilización</span></div><ul class="sem-items"><li>Identificación del problema y definición de objetivos</li><li>Organización del proyecto y planeación de actividades</li><li>Elaboración de material didáctico y carteles con Canva</li><li>Difusión de la actividad en la comunidad</li><li>Actividades de sensibilización sobre convivencia y bienestar emocional</li></ul></div>
+      <div class="sem-block"><div class="sem-header"><span class="sem-badge">Semana 2</span><span class="sem-title">Integración Social</span></div><ul class="sem-items"><li>Diseño de actividades presenciales y campaña</li><li>Taller de convivencia grupal</li><li>Dinámicas de comunicación asertiva</li><li>Juegos cooperativos para fomentar la interacción</li><li>Inicio de participación activa de adolescentes</li></ul></div>
+      <div class="sem-block"><div class="sem-header"><span class="sem-badge">Semana 3</span><span class="sem-title">Bienestar Emocional</span></div><ul class="sem-items"><li>Actividades de expresión emocional</li><li>Espacios de diálogo grupal entre adolescentes</li><li>Dinámicas de apoyo mutuo</li><li>Seguimiento y observación de la convivencia</li><li>Continuación de la difusión digital de la campaña</li></ul></div>
+      <div class="sem-block"><div class="sem-header"><span class="sem-badge">Semana 4</span><span class="sem-title">Evaluación y Cierre</span></div><ul class="sem-items"><li>Actividad de cierre y celebración del proyecto</li><li>Evaluación de resultados e impacto con Google Forms</li><li>Reflexión grupal y conclusiones finales</li><li>Ajuste de estrategias para futuras implementaciones</li><li>Documentación y sistematización de resultados</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="sw">
+    <div class="reveal">
+      <p class="slabel">04 — Organización y Dirección</p>
+      <h2 class="stitle">Perfiles y <span>división del trabajo</span></h2>
+      <p class="slead">Un proyecto comunitario requiere diferentes funciones que una sola persona no puede cubrir al mismo tiempo. Los colaboradores aportan apoyo en organización, difusión, logística y ejecución, compartiendo responsabilidades para lograr mayor impacto en la comunidad.</p>
+    </div>
+    <div class="perfiles-grid reveal" style="transition-delay:0.1s">
+      <div class="perfil-card pc-coord"><span class="perfil-badge pb-coord">Coordinador</span><h3>Coordinador del proyecto</h3><ul><li>Planificación detallada de actividades y cronogramas</li><li>Organización de recursos materiales, tecnológicos y financieros</li><li>Coordinación de voluntarios y participantes</li><li>Supervisión y evaluación de talleres y dinámicas grupales</li></ul></div>
+      <div class="perfil-card pc-vol"><span class="perfil-badge pb-vol">Voluntarios</span><h3>Voluntarios comunitarios</h3><ul><li>Apoyo en la organización de espacios para actividades</li><li>Preparación y distribución de materiales didácticos</li><li>Difusión de información y promoción en la comunidad</li><li>Registro de asistencia y apoyo en evaluaciones</li></ul></div>
+      <div class="perfil-card pc-adol"><span class="perfil-badge pb-adol">Adolescentes</span><h3>Adolescentes participantes</h3><ul><li>Participación activa en talleres y espacios de diálogo</li><li>Expresión de ideas y propuestas para mejora del proyecto</li><li>Desarrollo de habilidades sociales y convivencia positiva</li><li>Evaluación de actividades mediante opiniones y encuestas</li></ul></div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s;margin-top:3.5rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.5rem;">¿Por qué dividir el trabajo?</h3>
+      <div class="div-trabajo">
+        <div class="dt-card"><div class="dt-num">01</div><h4>Organización de actividades</h4><p>Asegura que cada tarea sea llevada a cabo de forma estructurada y eficiente dentro del proyecto.</p></div>
+        <div class="dt-card"><div class="dt-num">02</div><h4>Distribución de responsabilidades</h4><p>Asignar roles específicos reduce la duplicidad de esfuerzos y aumenta la productividad del equipo.</p></div>
+        <div class="dt-card"><div class="dt-num">03</div><h4>Optimización de recursos</h4><p>Con responsabilidades claras se aprovecha mejor el tiempo, las habilidades y los materiales disponibles.</p></div>
+        <div class="dt-card"><div class="dt-num">04</div><h4>Cumplimiento de objetivos</h4><p>Permite que el equipo se enfoque en metas claras, garantizando mejores resultados en bienestar y convivencia.</p></div>
+        <div class="dt-card"><div class="dt-num">05</div><h4>Reducir la sobrecarga</h4><p>Evitar que una sola persona cargue con todo genera un ambiente de trabajo más saludable y sostenible.</p></div>
+        <div class="dt-card" style="background:linear-gradient(145deg,rgba(192,38,211,0.15),rgba(192,38,211,0.04));border-color:rgba(192,38,211,0.3);"><div class="dt-num">∞</div><h4>Impacto colectivo</h4><p>La colaboración coordinada fortalece el sentido de pertenencia y asegura resultados duraderos en la comunidad.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECNOLOGÍA: CANVA -->
+<section id="tecnologia">
+  <div class="sw">
+    <div class="reveal">
+      <p class="slabel">05 — Tecnología Emergente</p>
+      <h2 class="stitle">Canva como <span>herramienta de impacto</span></h2>
+    </div>
+
+    <div class="canva-hero reveal" style="transition-delay:0.08s">
+      <div class="canva-texto">
+        <h3>Una herramienta de <span>diseño al alcance de todos</span></h3>
+        <p>Canva es una plataforma de diseño gráfico en línea que permite crear materiales visuales de manera rápida, intuitiva y sin necesidad de conocimientos técnicos previos. Desde carteles hasta presentaciones, flyers y publicaciones para redes sociales, Canva democratiza el diseño y lo pone al alcance de cualquier persona con conexión a internet.</p>
+        <p>En el contexto de Conecta, Canva fue la herramienta principal para diseñar todos los materiales de comunicación y difusión del proyecto: carteles de sensibilización, materiales didácticos para los talleres, y el contenido visual que se comparte en redes sociales para convocar a más adolescentes a participar.</p>
+        <p>No es solo una app bonita: es la diferencia entre un proyecto que se ve amateur y uno que se ve serio, profesional y que la gente quiere compartir.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(192,38,211,0.1));border:1px solid rgba(192,38,211,0.3);border-radius:20px;padding:2.5rem;text-align:center;">
+          <div style="font-size:4rem;margin-bottom:1rem;">🎨</div>
+          <p style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--vl),var(--mg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Canva</p>
+          <p style="font-size:0.85rem;color:var(--mt);margin-top:0.5rem;">Plataforma de diseño gráfico</p>
+          <p style="font-size:0.82rem;color:var(--mt);margin-top:0.3rem;">canva.com · Gratuita</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="transition-delay:0.15s;margin-top:3rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.5rem;">¿Cómo la usé en el proyecto?</h3>
+      <div class="canva-usos">
+        <div class="uso-item"><div class="uso-icon">📢</div><div><h4>Carteles de sensibilización</h4><p>Diseñé materiales visuales para difundir la campaña en la comunidad, con mensajes sobre bienestar emocional y convivencia. Un cartel bien diseñado llama la atención, comunica en segundos y motiva a participar.</p></div></div>
+        <div class="uso-item"><div class="uso-icon">📋</div><div><h4>Material didáctico para talleres</h4><p>Creé fichas de trabajo, dinámicas visuales y presentaciones para los talleres presenciales. Tener materiales bien organizados y atractivos hace que los adolescentes se involucren más y que la actividad fluya mejor.</p></div></div>
+        <div class="uso-item"><div class="uso-icon">📱</div><div><h4>Contenido para redes sociales</h4><p>Diseñé publicaciones y flyers para WhatsApp y Facebook con el objetivo de convocar participantes y difundir el proyecto en la comunidad digital. Canva permite exportar en el tamaño exacto para cada plataforma.</p></div></div>
+        <div class="uso-item"><div class="uso-icon">📊</div><div><h4>Presentación del proyecto</h4><p>Usé Canva para estructurar y presentar las fases del proyecto de manera visual y profesional, incluyendo la Fase 4 de Dirección y División del Trabajo que forma parte de esta entrega.</p></div></div>
+      </div>
+    </div>
+
+    <div class="ventdes-grid reveal" style="transition-delay:0.2s">
+      <div class="vent-box">
+        <h4>✦ Ventajas de usar Canva</h4>
+        <ul class="vd-list">
+          <li>Interfaz intuitiva que no requiere experiencia previa en diseño</li>
+          <li>Miles de plantillas gratuitas adaptables a cualquier formato</li>
+          <li>Permite colaborar con otras personas en tiempo real</li>
+          <li>Exporta en múltiples formatos: PNG, PDF, MP4, para redes sociales o impresión</li>
+          <li>Accesible desde cualquier dispositivo con internet, sin instalación</li>
+          <li>Hace que los materiales del proyecto luzcan profesionales y confiables</li>
+        </ul>
+      </div>
+      <div class="des-box">
+        <h4>◈ Desventajas a considerar</h4>
+        <ul class="vd-list">
+          <li>Las funciones más avanzadas están detrás de una suscripción de pago (Canva Pro)</li>
+          <li>Requiere conexión a internet constante para trabajar, lo que puede ser una limitante</li>
+          <li>Al usar plantillas populares, los diseños pueden parecerse a los de otros proyectos</li>
+          <li>No es la herramienta más adecuada para diseño profesional de alta complejidad</li>
+          <li>Almacenamiento limitado en la versión gratuita</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box reveal" style="transition-delay:0.25s">
+      <p>La elección de Canva como tecnología emergente del proyecto responde a una necesidad real: comunicar de manera efectiva y atractiva en un entorno donde los adolescentes están saturados de información visual. Un material bien diseñado no solo informa, también genera confianza y motiva la participación. Canva hace eso posible sin costo ni barreras técnicas.</p>
+      <cite>Canva Inc. (2024). Canva: Design tool for everyone. https://www.canva.com</cite>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- JUSTIFICACIÓN -->
+<section id="justificacion">
+  <div class="sw">
+    <div class="reveal">
+      <p class="slabel">06 — Justificación</p>
+      <h2 class="stitle">¿Por qué es urgente <span>atender esto ahora?</span></h2>
+      <p class="slead">La soledad en adolescentes no es un sentimiento pasajero ni una exageración. Es un problema de salud pública que ha crecido de forma silenciosa, acelerado por la pandemia, el aumento del tiempo frente a pantallas y la reducción de espacios de convivencia presencial en las comunidades.</p>
+    </div>
+
+    <div class="urgencia-box reveal" style="transition-delay:0.08s">
+      <div class="urg-item"><div class="urg-num">40%</div><div class="urg-label">de jóvenes reportó sentirse más aislado tras la pandemia de COVID-19</div></div>
+      <div class="urg-item"><div class="urg-num">3x</div><div class="urg-label">más probabilidad de desarrollar depresión en adolescentes con aislamiento prolongado</div></div>
+      <div class="urg-item"><div class="urg-num">1 de 3</div><div class="urg-label">adolescentes en México no participa en ninguna actividad comunitaria o social</div></div>
+    </div>
+
+    <div class="just-grid reveal" style="transition-delay:0.12s">
+      <div class="just-card"><div class="just-num">01</div><h4>El problema existe en mi comunidad</h4><p>Ecatepec es uno de los municipios más poblados del país. Esa densidad no garantiza conexión: muchos adolescentes viven rodeados de personas pero sin relaciones significativas. La falta de espacios comunitarios seguros y accesibles agrava el aislamiento.</p></div>
+      <div class="just-card"><div class="just-num">02</div><h4>La educación en línea amplió la brecha</h4><p>Programas como Prepa en Línea SEP han democratizado el acceso a la educación, pero también han reducido la convivencia diaria entre jóvenes. Muchos estudiantes pasan meses sin interacción cara a cara con sus pares, lo que profundiza el sentido de aislamiento.</p></div>
+      <div class="just-card"><div class="just-num">03</div><h4>La prevención es más eficaz que la intervención</h4><p>Atender la soledad antes de que se convierta en un problema de salud mental severo es mucho más efectivo y menos costoso, social y económicamente, que tratar sus consecuencias. Un espacio de convivencia puede cambiar la trayectoria de vida de un adolescente.</p></div>
+      <div class="just-card"><div class="just-num">04</div><h4>Los adolescentes necesitan ser escuchados</h4><p>La mayoría de las intervenciones sociales se diseñan para los jóvenes, pero no con ellos. Conecta propone un modelo participativo donde los propios adolescentes co-crean las actividades, expresan sus necesidades y evalúan los resultados.</p></div>
+    </div>
+
+    <div class="highlight-box reveal" style="transition-delay:0.2s">
+      <p>Intervenir en la etapa adolescente es especialmente relevante porque es el período en que se forman las habilidades sociales, la identidad y los patrones de relación que acompañarán a la persona el resto de su vida. Un proyecto como Conecta no solo mejora el presente de los jóvenes: invierte en el futuro de la comunidad entera.</p>
+      <cite>Fuente: OMS (2021); UNICEF (2021); Loades et al. (2020)</cite>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INDICADORES DE ÉXITO -->
+<section id="impacto">
+  <div class="sw">
+    <div class="reveal">
+      <p class="slabel">07 — Evaluación del Impacto</p>
+      <h2 class="stitle">¿Cómo sabremos que <span>funcionó?</span></h2>
+      <p class="slead">Un proyecto social sin mecanismos de evaluación no puede demostrar su impacto ni mejorar con el tiempo. Conecta define indicadores claros y medibles en cuatro ámbitos para verificar que los objetivos se están cumpliendo y tomar decisiones basadas en evidencia.</p>
+    </div>
+
+    <div class="ind-grid reveal" style="transition-delay:0.1s">
+      <div class="ind-card ind-s">
+        <span class="ind-badge ib-s">Social</span>
+        <h4>Indicadores de convivencia</h4>
+        <ul>
+          <li>Número de adolescentes que asisten a más de una actividad</li>
+          <li>Formación de nuevas amistades o grupos de convivencia</li>
+          <li>Aumento en la frecuencia de interacción entre participantes</li>
+          <li>Nivel de comodidad para expresarse en grupo (encuesta)</li>
+        </ul>
+      </div>
+      <div class="ind-card ind-e">
+        <span class="ind-badge ib-e">Emocional</span>
+        <h4>Indicadores de bienestar</h4>
+        <ul>
+          <li>Reducción autopercibida de la sensación de soledad (escala 1–10)</li>
+          <li>Mejora en el estado de ánimo reportado antes y después de actividades</li>
+          <li>Aumento en la confianza para pedir apoyo a otros</li>
+          <li>Participación voluntaria en espacios de diálogo emocional</li>
+        </ul>
+      </div>
+      <div class="ind-card ind-t">
+        <span class="ind-badge ib-t">Participación</span>
+        <h4>Indicadores de alcance</h4>
+        <ul>
+          <li>Total de adolescentes convocados vs. asistentes efectivos</li>
+          <li>Porcentaje de participantes que regresan a más de una sesión</li>
+          <li>Número de personas alcanzadas por la campaña de difusión</li>
+          <li>Diversidad de perfiles y contextos representados</li>
+        </ul>
+      </div>
+      <div class="ind-card ind-c">
+        <span class="ind-badge ib-c">Gestión</span>
+        <h4>Indicadores operativos</h4>
+        <ul>
+          <li>Cumplimiento del cronograma en las 4 semanas planificadas</li>
+          <li>Ejecución dentro del presupuesto estimado ($510 MXN)</li>
+          <li>Satisfacción del equipo colaborador con la división del trabajo</li>
+          <li>Calidad de los materiales didácticos evaluada por participantes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="eval-proceso reveal" style="transition-delay:0.2s">
+      <h4>Proceso de evaluación continua</h4>
+      <div class="eval-steps">
+        <div class="eval-step"><div class="eval-step-icon">📋</div><p>Cuestionario inicial antes de las actividades</p></div>
+        <div class="eval-step"><div class="eval-step-icon">👁️</div><p>Observación directa durante cada sesión</p></div>
+        <div class="eval-step"><div class="eval-step-icon">💬</div><p>Retroalimentación verbal al cierre de cada actividad</p></div>
+        <div class="eval-step"><div class="eval-step-icon">📊</div><p>Encuesta final con Google Forms para medir cambios</p></div>
+        <div class="eval-step"><div class="eval-step-icon">📝</div><p>Informe de resultados y aprendizajes obtenidos</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MITOS Y REALIDADES -->
+<section id="mitos">
+  <div class="sw-narrow">
+    <div class="reveal">
+      <p class="slabel">08 — Mitos y Realidades</p>
+      <h2 class="stitle">Lo que creemos saber sobre <span>la soledad juvenil</span></h2>
+      <p class="slead">Existen muchos mitos alrededor de la soledad en adolescentes que dificultan que se tome en serio como problema. Conocerlos es el primer paso para atenderlo.</p>
+    </div>
+
+    <div class="mito-list">
+      <div class="mito-item reveal" style="transition-delay:0.05s">
+        <div class="mito-falso"><span class="mito-tag mt-falso">✗ Mito</span><p>Los adolescentes están solos porque quieren estarlo. Es una etapa normal en la que prefieren el aislamiento.</p></div>
+        <div class="mito-real"><span class="mito-tag mt-real">✓ Realidad</span><p><strong>La soledad no deseada es diferente al tiempo personal.</strong> Muchos jóvenes desean conectar pero carecen de espacios seguros, habilidades sociales o simplemente de oportunidades para hacerlo.</p></div>
+      </div>
+      <div class="mito-item reveal" style="transition-delay:0.1s">
+        <div class="mito-falso"><span class="mito-tag mt-falso">✗ Mito</span><p>Si tienen redes sociales y están conectados todo el tiempo, no pueden sentirse solos.</p></div>
+        <div class="mito-real"><span class="mito-tag mt-real">✓ Realidad</span><p><strong>La conexión digital no sustituye la convivencia presencial.</strong> Twenge et al. (2019) demostraron que el mayor uso de redes sociales está asociado con mayores niveles de soledad, no menores.</p></div>
+      </div>
+      <div class="mito-item reveal" style="transition-delay:0.15s">
+        <div class="mito-falso"><span class="mito-tag mt-falso">✗ Mito</span><p>Es un problema de carácter. Los jóvenes introvertidos simplemente son así y no hay mucho que hacer.</p></div>
+        <div class="mito-real"><span class="mito-tag mt-real">✓ Realidad</span><p><strong>La soledad es una experiencia aprendida y modificable.</strong> Con los espacios y acompañamientos adecuados, cualquier adolescente puede desarrollar habilidades para conectar con otros, independientemente de su personalidad.</p></div>
+      </div>
+      <div class="mito-item reveal" style="transition-delay:0.2s">
+        <div class="mito-falso"><span class="mito-tag mt-falso">✗ Mito</span><p>La soledad no tiene consecuencias reales. Con el tiempo se les pasa sola.</p></div>
+        <div class="mito-real"><span class="mito-tag mt-real">✓ Realidad</span><p><strong>El aislamiento prolongado tiene efectos documentados en la salud mental.</strong> Loades et al. (2020) encontraron que incrementa el riesgo de depresión, ansiedad y baja autoestima en jóvenes de forma significativa.</p></div>
+      </div>
+      <div class="mito-item reveal" style="transition-delay:0.25s">
+        <div class="mito-falso"><span class="mito-tag mt-falso">✗ Mito</span><p>Estos proyectos comunitarios no cambian nada realmente. Son solo actividades de recreación.</p></div>
+        <div class="mito-real"><span class="mito-tag mt-real">✓ Realidad</span><p><strong>Las intervenciones comunitarias bien diseñadas generan cambios medibles.</strong> La participación en actividades grupales fortalece habilidades sociales, mejora el bienestar emocional y crea redes de apoyo duraderas entre los jóvenes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FASE 6: CONTROL -->
+<section id="control">
+  <div class="sw">
+    <div class="reveal">
+      <p class="slabel">09 — Fase 6: Control</p>
+      <h2 class="stitle">Medir, corregir y <span>mejorar</span></h2>
+      <p class="slead">La fase de control permite verificar que el proyecto avanza según lo planeado, detectar desviaciones a tiempo y tomar decisiones correctivas. Incluye el análisis de posibles escenarios, los estándares con los que se medirá el éxito y las estrategias para resolver problemáticas que puedan surgir durante la ejecución.</p>
+    </div>
+
+    <!-- ESCENARIOS -->
+    <div class="reveal" style="transition-delay:0.08s; margin-top:1rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.5rem;margin-top:3rem;">Posibles escenarios del proyecto</h3>
+      <p class="slead" style="margin-bottom:0;">Analizar distintos escenarios permite anticiparse a lo que puede ocurrir y preparar respuestas adecuadas para cada situación.</p>
+    </div>
+    <div class="escenarios-grid reveal" style="transition-delay:0.12s">
+      <div class="esc-card esc-opt">
+        <span class="esc-badge eb-opt">✦ Escenario optimista</span>
+        <h3>Todo sale según lo planeado</h3>
+        <ul>
+          <li>Alta asistencia y participación activa de adolescentes</li>
+          <li>Los colaboradores cumplen sus funciones con compromiso</li>
+          <li>Las actividades generan vínculos reales entre participantes</li>
+          <li>El presupuesto alcanza y los materiales están disponibles</li>
+          <li>Los indicadores de bienestar mejoran de forma medible</li>
+        </ul>
+      </div>
+      <div class="esc-card esc-pes">
+        <span class="esc-badge eb-pes">✗ Escenario pesimista</span>
+        <h3>Surgen obstáculos significativos</h3>
+        <ul>
+          <li>Baja asistencia por desinterés o desconocimiento del proyecto</li>
+          <li>Falta de colaboradores o abandono de responsabilidades</li>
+          <li>Recursos materiales insuficientes o fuera del presupuesto</li>
+          <li>Dificultades para conseguir espacios físicos adecuados</li>
+          <li>Resistencia de los adolescentes a participar en dinámicas</li>
+        </ul>
+      </div>
+      <div class="esc-card esc-rea">
+        <span class="esc-badge eb-rea">→ Escenario realista</span>
+        <h3>Avance con ajustes sobre la marcha</h3>
+        <ul>
+          <li>Asistencia moderada que crece conforme avanza el proyecto</li>
+          <li>Algunos imprevistos logísticos que se resuelven en el momento</li>
+          <li>El equipo colaborador requiere orientación pero se adapta</li>
+          <li>Ajustes menores al cronograma sin afectar los objetivos</li>
+          <li>Resultados parciales pero con tendencia positiva</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ESTÁNDARES DE CONTROL -->
+    <div class="reveal" style="transition-delay:0.15s; margin-top:4rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.5rem;">Estándares para la fase de control</h3>
+      <p class="slead" style="margin-bottom:0;">Estos son los parámetros mínimos que se deben cumplir para considerar que el proyecto está funcionando correctamente en cada área.</p>
+    </div>
+    <div class="estandares-grid reveal" style="transition-delay:0.18s">
+      <div class="est-card"><div class="est-icon">👥</div><div><h4>Participación mínima esperada</h4><p>Al menos el 70% de los adolescentes convocados deben asistir a la primera actividad, y al menos el 50% debe regresar a una segunda sesión para considerar que el proyecto tiene tracción real.</p></div></div>
+      <div class="est-card"><div class="est-icon">📅</div><div><h4>Cumplimiento del cronograma</h4><p>Cada semana debe completar sus actividades programadas. Una desviación de más de 3 días en cualquier semana activa una revisión del plan y ajuste inmediato de estrategias.</p></div></div>
+      <div class="est-card"><div class="est-icon">💰</div><div><h4>Control del presupuesto</h4><p>El gasto no debe superar el 10% del presupuesto estimado ($510 MXN) sin una justificación documentada. Cualquier ajuste debe registrarse para aprender de él en futuras ediciones.</p></div></div>
+      <div class="est-card"><div class="est-icon">😊</div><div><h4>Satisfacción de los participantes</h4><p>Al menos el 75% de los participantes debe reportar una experiencia positiva en la encuesta post-actividad. Una puntuación menor activa una revisión del diseño de las dinámicas.</p></div></div>
+      <div class="est-card"><div class="est-icon">🤝</div><div><h4>Funcionamiento del equipo</h4><p>Los colaboradores deben cumplir sus funciones asignadas en cada sesión. Si algún rol queda sin cubrir, se activa inmediatamente un plan de redistribución de tareas entre el equipo disponible.</p></div></div>
+      <div class="est-card"><div class="est-icon">📊</div><div><h4>Evidencia de impacto</h4><p>Al finalizar el proyecto, al menos el 60% de los participantes debe reportar una reducción percibida en su sensación de soledad, medida con la escala antes/después del cuestionario final.</p></div></div>
+    </div>
+
+    <!-- ESTRATEGIAS PARA PROBLEMÁTICAS -->
+    <div class="reveal" style="transition-delay:0.22s; margin-top:4rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.5rem;">Estrategias para la solución de problemáticas</h3>
+      <p class="slead" style="margin-bottom:0;">Anticipar los problemas más probables y tener una respuesta preparada permite que el proyecto no se detenga cuando algo sale mal.</p>
+    </div>
+    <div class="estrategias-list reveal" style="transition-delay:0.25s">
+      <div class="est-row">
+        <div class="est-row-num">01</div>
+        <div class="est-problema"><h5>⚠ Problema: Baja asistencia</h5><p>Los adolescentes no llegan a las actividades por falta de información, desinterés inicial o compromisos escolares.</p></div>
+        <div class="est-solucion"><h5>✓ Estrategia</h5><p>Reforzar la difusión con WhatsApp y Facebook, involucrar a adolescentes líderes como promotores del proyecto y ajustar los horarios según la disponibilidad del grupo.</p></div>
+      </div>
+      <div class="est-row">
+        <div class="est-row-num">02</div>
+        <div class="est-problema"><h5>⚠ Problema: Falta de colaboradores</h5><p>Algunos voluntarios no pueden cumplir sus funciones por imprevistos personales o falta de compromiso.</p></div>
+        <div class="est-solucion"><h5>✓ Estrategia</h5><p>Contar con una lista de reemplazo de voluntarios desde el inicio, redistribuir tareas entre el equipo disponible y documentar todas las funciones para que cualquier persona pueda asumir un rol con claridad.</p></div>
+      </div>
+      <div class="est-row">
+        <div class="est-row-num">03</div>
+        <div class="est-problema"><h5>⚠ Problema: Espacio físico no disponible</h5><p>El lugar previsto para las actividades no está disponible o no es adecuado en el momento de la sesión.</p></div>
+        <div class="est-solucion"><h5>✓ Estrategia</h5><p>Identificar con anticipación al menos dos espacios alternativos (parque, salón comunitario, patio escolar) y mantener contacto con los responsables de cada lugar para confirmar disponibilidad.</p></div>
+      </div>
+      <div class="est-row">
+        <div class="est-row-num">04</div>
+        <div class="est-problema"><h5>⚠ Problema: Conflictos entre participantes</h5><p>Tensiones o malentendidos entre adolescentes que afectan el ambiente de las actividades grupales.</p></div>
+        <div class="est-solucion"><h5>✓ Estrategia</h5><p>Establecer reglas de convivencia desde la primera sesión, designar a una persona responsable de la mediación y diseñar dinámicas que favorezcan la empatía y el respeto como eje central.</p></div>
+      </div>
+      <div class="est-row">
+        <div class="est-row-num">05</div>
+        <div class="est-problema"><h5>⚠ Problema: Presupuesto insuficiente</h5><p>Los gastos superan el estimado inicial por imprevistos en materiales o logística.</p></div>
+        <div class="est-solucion"><h5>✓ Estrategia</h5><p>Priorizar actividades con materiales de bajo costo o reciclados, buscar donaciones de materiales en la comunidad y adaptar el diseño de dinámicas para hacerlas viables con los recursos disponibles.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REFERENCIAS -->
+<section id="referencias">
+  <div class="sw-narrow">
+    <div class="reveal">
+      <p class="slabel">10 — Fuentes</p>
+      <h2 class="stitle">Referencias <span>APA 7</span></h2>
+    </div>
+    <div class="ref-list">
+      <div class="ref-item reveal" style="transition-delay:0.05s"><p>Loades, M. E., Chatburn, E., Higson-Sweeney, N., Reynolds, S., Shafran, R., Brigden, A., Linney, C., McManus, M. N., Borwick, C., & Crawley, E. (2020). Revisión sistemática rápida: El impacto del aislamiento social y la soledad en la salud mental de niños y adolescentes en el contexto de la COVID-19. <em>Journal of the American Academy of Child & Adolescent Psychiatry, 59</em>(11), 1218–1239. <a href="https://doi.org/10.1016/j.jaac.2020.05.009" target="_blank">https://doi.org/10.1016/j.jaac.2020.05.009</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.1s"><p>Organización Mundial de la Salud. (2021). <em>Salud mental del adolescente.</em> <a href="https://www.who.int/es/news-room/fact-sheets/detail/adolescent-mental-health" target="_blank">https://www.who.int/es/news-room/fact-sheets/detail/adolescent-mental-health</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.15s"><p>Twenge, J. M., Spitzberg, B. H., & Campbell, W. K. (2019). Menor interacción social presencial con pares entre adolescentes de Estados Unidos en el siglo XXI y su relación con la soledad. <em>Journal of Adolescence, 72</em>, 10–17. <a href="https://doi.org/10.1016/j.adolescence.2019.02.002" target="_blank">https://doi.org/10.1016/j.adolescence.2019.02.002</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.2s"><p>UNICEF. (2021). <em>Estado mundial de la infancia 2021: En mi mente. Promover, proteger y cuidar la salud mental de la infancia.</em> <a href="https://www.unicef.org/es/informes/estado-mundial-de-la-infancia-2021" target="_blank">https://www.unicef.org/es/informes/estado-mundial-de-la-infancia-2021</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.25s"><p>Canva Inc. (2024). <em>Canva: Design tool for everyone.</em> <a href="https://www.canva.com" target="_blank">https://www.canva.com</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.3s"><p>Importancia de la comunicación y la colaboración en proyectos comunitarios. (2024). <em>The Magazine World.</em> <a href="https://themagazineworld.com/importance-of-communication-and-collaboration-in-community-projects/" target="_blank">https://themagazineworld.com/importance-of-communication-and-collaboration-in-community-projects/</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.35s"><p>Mozilla Developer Network. (2024). <em>Aprende desarrollo web.</em> MDN Web Docs. <a href="https://developer.mozilla.org/es/docs/Learn" target="_blank">https://developer.mozilla.org/es/docs/Learn</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.4s"><p>W3Schools. (2024). <em>HTML tutorial.</em> <a href="https://www.w3schools.com/html/" target="_blank">https://www.w3schools.com/html/</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.45s"><p>GitHub, Inc. (2024). <em>GitHub Pages: Websites for you and your projects.</em> <a href="https://pages.github.com/" target="_blank">https://pages.github.com/</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.5s"><p>Duckett, J. (2011). <em>HTML and CSS: Design and build websites.</em> John Wiley & Sons.</p></div>
+      <div class="ref-item reveal" style="transition-delay:0.55s"><p>Administrar proyectos. (2026). <em>Indicadores de evaluación de proyectos: herramientas para el éxito.</em> <a href="https://administrarproyectos.com/indicadores-de-evaluacion-de-proyectos-herramientas-para-el-exito/" target="_blank">https://administrarproyectos.com/indicadores-de-evaluacion-de-proyectos-herramientas-para-el-exito/</a></p></div>
+      <div class="ref-item reveal" style="transition-delay:0.6s"><p>Gisbert Juárez, M. (2026). <em>Análisis de escenarios.</em> Probabilidad y Estadística. <a href="https://www.probabilidadyestadistica.net/analisis-de-escenarios/" target="_blank">https://www.probabilidadyestadistica.net/analisis-de-escenarios/</a></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-name">Arely Yamilett Loranca Bárcenas</p>
+  <p class="footer-sub">Proyecto Social · Conecta · Prepa en Línea SEP · Grupo M23C1G57-003 · Ecatepec, Estado de México · 2026</p>
+  <p class="footer-credits">Desarrollado con HTML5, CSS3 y JavaScript · Alojado en GitHub Pages</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(
+    entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.09 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
